@@ -172,8 +172,8 @@ test_set = torchvision.datasets.CIFAR10(root = "./data",
                             transform= test_transforms)
 
 
-train_loader = DataLoader(train_set, batch_size = 512, shuffle = True, num_workers = args.num_workers)
-test_loader = DataLoader(test_set, batch_size = 512, shuffle = False, num_workers = args.num_workers)
+train_loader = DataLoader(train_set, batch_size = args.batch_size, shuffle = True, num_workers = args.num_workers)
+test_loader = DataLoader(test_set, batch_size = args.batch_size, shuffle = False, num_workers = args.num_workers)
 
 
 loss_fn = nn.CrossEntropyLoss()
