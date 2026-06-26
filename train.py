@@ -109,7 +109,7 @@ path_to_experiment = os.path.join(args.working_directory, args.experiment_name)
 
 accelerator = Accelerator(project_dir = path_to_experiment,
                             gradient_accumulation_steps = args.gradient_accumulation_steps,
-                            log_with = "wandb")
+                            log_with = None)
                             
 
 experiment_config = {"epochs" : args.epochs,
