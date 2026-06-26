@@ -101,6 +101,10 @@ parser.add_argument("--resume_from_checkpoint",
                     help="Checkpoint folder for model to resume training from, inside the experiment folder", 
                     default=None, 
                     type=str)
+parser.add_argument("--log_with",
+                    help = "Mention where you want to log with",
+                    default ="wandb",
+                    type = str)
 args = parser.parse_args()
 
 
@@ -109,7 +113,7 @@ path_to_experiment = os.path.join(args.working_directory, args.experiment_name)
 
 accelerator = Accelerator(project_dir = path_to_experiment,
                             gradient_accumulation_steps = args.gradient_accumulation_steps,
-                            log_with = None)
+                            log_with = args.log_with)
                             
 
 experiment_config = {"epochs" : args.epochs,
